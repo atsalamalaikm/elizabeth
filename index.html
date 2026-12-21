@@ -1,382 +1,218 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>우리 마을 법률·정책 도우미</title>
-  <style>
-    :root {
-      --bg: #f7f5f0;
-      --surface: #ffffff;
-      --text: #1c1e21;
-      --muted: #525860;
-      --primary: #1f5c3e;
-      --primary-light: #e8f3ed;
-      --accent: #b45309;
-      --accent-light: #fef3c7;
-      --border: #d6d3cb;
-      --font-scale: 1;
-    }
-
-    html[data-font="large"] { --font-scale: 1.18; }
-    html[data-font="xlarge"] { --font-scale: 1.35; }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
-      font-size: calc(18px * var(--font-scale));
-      line-height: 1.65;
-      background: var(--bg);
-      color: var(--text);
-    }
-
-    header {
-      background: var(--primary);
-      color: #fff;
-      padding: 20px 24px;
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
-    }
-
-    .header-inner {
-      max-width: 1120px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 14px;
-    }
-
-    header h1 {
-      margin: 0;
-      font-size: calc(28px * var(--font-scale));
-    }
-
-    header p {
-      margin: 4px 0 0;
-      font-size: calc(16px * var(--font-scale));
-      opacity: 0.92;
-    }
-
-    .font-controls {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .font-btn {
-      border: 2px solid #fff;
-      background: transparent;
-      color: #fff;
-      padding: 8px 14px;
-      border-radius: 10px;
-      font-size: calc(16px * var(--font-scale));
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .font-btn.active {
-      background: #fff;
-      color: var(--primary);
-    }
-
-    nav {
-      max-width: 1120px;
-      margin: 18px auto 0;
-      padding: 0 20px;
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .tab-btn {
-      border: 2px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      padding: 12px 18px;
-      border-radius: 12px;
-      font-size: calc(18px * var(--font-scale));
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .tab-btn.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-
-    main {
-      max-width: 1120px;
-      margin: 20px auto 60px;
-      padding: 0 20px;
-    }
-
-    .tab-panel { display: none; }
-    .tab-panel.active { display: block; }
-
-    .card {
-      background: var(--surface);
-      border: 2px solid var(--border);
-      border-radius: 16px;
-      padding: 22px;
-      margin-bottom: 18px;
-    }
-
-    .alert-card {
-      background: var(--accent-light);
-      border-color: var(--accent);
-    }
-
-    h2 {
-      margin: 0 0 12px;
-      font-size: calc(24px * var(--font-scale));
-      color: var(--primary);
-    }
-
-    h3 {
-      margin: 0 0 8px;
-      font-size: calc(20px * var(--font-scale));
-    }
-
-    .link-btn {
-      display: inline-block;
-      margin-top: 10px;
-      padding: 12px 18px;
-      background: var(--primary);
-      color: #fff;
-      text-decoration: none;
-      border-radius: 10px;
-      font-weight: 700;
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 16px;
-    }
-
-    .padlet-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 16px;
-      margin-top: 16px;
-    }
-
-    .badge {
-      display: inline-block;
-      background: var(--primary-light);
-      color: var(--primary);
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: calc(15px * var(--font-scale));
-      margin-bottom: 8px;
-    }
-
-    input, select, textarea {
-      width: 100%;
-      padding: 12px;
-      border: 2px solid var(--border);
-      border-radius: 10px;
-      font-size: calc(17px * var(--font-scale));
-      font-family: inherit;
-      margin-bottom: 10px;
-    }
-
-    button.action-btn {
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      padding: 12px 18px;
-      border-radius: 10px;
-      font-size: calc(17px * var(--font-scale));
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    button.secondary-btn {
-      background: #eef0f2;
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 8px 12px;
-      border-radius: 8px;
-      font-size: calc(15px * var(--font-scale));
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .post-img {
-      width: 100%;
-      max-height: 240px;
-      object-fit: cover;
-      border-radius: 10px;
-      margin-bottom: 10px;
-    }
-
-    .comment-list {
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px solid var(--border);
-    }
-
-    .comment-item {
-      background: #f8f9fa;
-      padding: 8px 12px;
-      border-radius: 8px;
-      margin-bottom: 6px;
-      font-size: calc(16px * var(--font-scale));
-    }
-
-    .muted { color: var(--muted); font-size: calc(15px * var(--font-scale)); }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>우리 마을 법률·정책 도우미</title>
+<style>
+:root{--bg:#f7f5f0;--surface:#fff;--text:#1c1e21;--muted:#525860;--primary:#1f5c3e;--border:#d6d3cb}
+*{box-sizing:border-box}
+html{font-size:18px}
+html[data-font="large"]{font-size:21px}
+html[data-font="xlarge"]{font-size:24px}
+body{margin:0;font-family:"Malgun Gothic","Apple SD Gothic Neo",sans-serif;line-height:1.65;background:var(--bg);color:var(--text)}
+header{background:var(--primary);color:#fff;padding:20px}
+h1{margin:0;font-size:1.5rem}
+h2{margin:0 0 12px;font-size:1.3rem;color:var(--primary)}
+h3{margin:0 0 8px;font-size:1.1rem}
+.wrap{max-width:1120px;margin:0 auto}
+nav,main{max-width:1120px;margin:18px auto;padding:0 20px}
+nav,.fonts{display:flex;gap:8px;flex-wrap:wrap}
+.fonts{margin-top:10px}
+button,.link-btn{font:inherit;font-weight:700;padding:10px 16px;border-radius:10px;border:2px solid var(--primary);background:var(--primary);color:#fff;cursor:pointer;text-decoration:none;display:inline-block}
+.tab-btn{background:#fff;color:var(--text);border-color:var(--border)}
+.tab-btn.active{background:var(--primary);color:#fff}
+.font-btn{border-color:#fff}
+.font-btn.active{background:#fff;color:var(--primary)}
+.tab-panel{display:none}
+.tab-panel.active{display:block}
+.card{background:var(--surface);border:2px solid var(--border);border-radius:16px;padding:22px;margin-bottom:18px}
+.alert{background:#fef3c7;border-color:#b45309}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+input,select,textarea{width:100%;font:inherit;padding:10px;border:2px solid var(--border);border-radius:10px;margin-bottom:10px}
+img{width:100%;max-height:320px;object-fit:contain;border-radius:10px}
+.muted{color:var(--muted);font-size:.9rem}
+.text{white-space:pre-wrap;overflow-wrap:anywhere}
+</style>
 </head>
 <body>
-  <header>
-    <div class="header-inner">
-      <div>
-        <h1>우리 마을 법률·정책 도우미</h1>
-        <p>꿀벌마을 · 구룡마을 · 남태령역 거주민 안내</p>
-      </div>
-      <div class="font-controls" aria-label="글자 크기 조절">
-        <button class="font-btn active" data-size="normal" onclick="setFontSize('normal', this)">보통</button>
-        <button class="font-btn" data-size="large" onclick="setFontSize('large', this)">크게</button>
-        <button class="font-btn" data-size="xlarge" onclick="setFontSize('xlarge', this)">아주 크게</button>
-      </div>
+<header>
+  <div class="wrap">
+    <h1>우리 마을 법률·정책 도우미</h1>
+    <div>꿀벌마을 · 구룡마을 · 남태령역 거주민 안내</div>
+    <div class="fonts">
+      <button type="button" class="font-btn active" data-size="normal">보통</button>
+      <button type="button" class="font-btn" data-size="large">크게</button>
+      <button type="button" class="font-btn" data-size="xlarge">아주 크게</button>
     </div>
-  </header>
+  </div>
+</header>
 
-  <nav role="tablist">
-    <button class="tab-btn active" onclick="openTab('legal', this)">1. 법률</button>
-    <button class="tab-btn" onclick="openTab('policy', this)">2. 정책</button>
-    <button class="tab-btn" onclick="openTab('news', this)">3. 상황 알기</button>
-    <button class="tab-btn" onclick="openTab('community', this)">4. 소통하는 공간</button>
-    <button class="tab-btn" onclick="openTab('volunteer', this)">5. 봉사기관 연결</button>
-  </nav>
+<nav>
+  <button type="button" class="tab-btn active" data-tab="legal">1. 법률</button>
+  <button type="button" class="tab-btn" data-tab="policy">2. 정책</button>
+  <button type="button" class="tab-btn" data-tab="news">3. 상황 알기</button>
+  <button type="button" class="tab-btn" data-tab="community">4. 소통하는 공간</button>
+  <button type="button" class="tab-btn" data-tab="volunteer">5. 봉사기관 연결</button>
+</nav>
 
-  <main>
-    <!-- 1. 법률 -->
-    <section id="tab-legal" class="tab-panel active">
-      <div class="card">
-        <h2>법률 절차 안내</h2>
-        <p>고소·진정·분쟁 조정 등 법적 절차를 진행할 때 참고할 기본 흐름과 관련 법률입니다.</p>
-        <ul>
-          <li><strong>형사 고소·고발 (형사소송법):</strong> 피해 사실, 일시, 장소, 증거 자료를 정리해 경찰서 또는 검찰청에 접수합니다.</li>
-          <li><strong>민사 분쟁·손해배상 (민법·민사소송법):</strong> 권리 침해나 재산 피해가 있을 때 내용증명 발송, 지급명령, 소송을 검토합니다.</li>
-          <li><strong>주택·이주·점유 관련 분쟁:</strong> 행정처분 이의신청이나 행정심판·소송 여부를 전문가와 먼저 확인합니다.</li>
-        </ul>
-      </div>
+<main>
+<section id="tab-legal" class="tab-panel active">
+  <div class="card">
+    <h2>법률 절차 안내</h2>
+    <p>고소·진정·분쟁 조정 등 법적 절차를 진행할 때 참고할 기본 흐름과 관련 법률입니다.</p>
+    <ul>
+      <li><strong>형사 고소·고발 (형사소송법):</strong> 피해 사실, 일시, 장소, 증거 자료를 정리해 경찰서 또는 검찰청에 접수합니다.</li>
+      <li><strong>민사 분쟁·손해배상 (민법·민사소송법):</strong> 권리 침해나 재산 피해가 있을 때 내용증명 발송, 지급명령, 소송을 검토합니다.</li>
+      <li><strong>주택·이주·점유 관련 분쟁:</strong> 행정처분 이의신청이나 행정심판·소송 여부를 전문가와 먼저 확인합니다.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>법률 절차도 (사진 첨부 영역)</h3>
+    <input type="file" id="legal-file" accept="image/*">
+    <img id="legal-preview" alt="법률 절차도 미리보기" hidden>
+    <p><strong>상담·증거 수집 → 내용증명/진정 검토 → 관할 기관 접수(경찰·법원·행심위) → 조사·출석 → 결과 통지 및 불복 절차</strong></p>
+  </div>
+</section>
 
-      <div class="card">
-        <h3>법률 절차도 (사진 첨부 영역)</h3>
-        <p class="muted">준비하신 법률절차 이미지를 아래에서 선택해 바로 띄워둘 수 있습니다.</p>
-        <input type="file" accept="image/*" onchange="previewLegalImage(event)" />
-        <img id="legal-preview" class="post-img" style="display:none;" alt="법률 절차도 미리보기" />
-        <p id="legal-flow-text"><strong>상담·증거 수집 → 내용증명/진정 검토 → 관할 기관 접수(경찰·법원·행심위) → 조사·출석 → 결과 통지 및 불복 절차</strong></p>
-      </div>
-    </section>
+<section id="tab-policy" class="tab-panel">
+  <div class="card alert">
+    <h2>무더운 여름, 어르신 이렇게 지켜주세요!</h2>
+    <p><strong>스스로 지키는 약속:</strong> 시원한 물 자주 마시기 · 낮 12시~오후 5시 외출 자제 · 커튼/선풍기·에어컨 활용 · 미지근한 샤워 · 밝고 헐렁한 옷</p>
+    <p><strong>긴급 전화:</strong> 응급 <strong>119</strong> · 무더위 쉼터·민원 <strong>120</strong> · 건강상담 <strong>1339</strong></p>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <h3>마을변호사 제도</h3>
+      <p>법률 상담이 필요한 주민에게 무료로 기초 법률상담을 연결해 주는 제도입니다.</p>
+      <a class="link-btn" href="https://www.helplaw24.go.kr/servicetype?srvcNo=1000000011" target="_blank" rel="noopener">마을변호사 제도 바로가기</a>
+    </div>
+    <div class="card">
+      <h3>법률구조사업</h3>
+      <p>경제적 어려움 등으로 법적 보호를 받기 어려운 경우 소송 대리 등 법률구조를 지원합니다.</p>
+      <a class="link-btn" href="https://www.helplaw24.go.kr/servicetype?srvcNo=1000000027" target="_blank" rel="noopener">법률구조사업 바로가기</a>
+    </div>
+  </div>
+</section>
 
-    <!-- 2. 정책 -->
-    <section id="tab-policy" class="tab-panel">
-      <div class="card alert-card">
-        <h2>무더운 여름, 어르신 이렇게 지켜주세요!</h2>
-        <p><strong>스스로 지키는 약속:</strong> 시원한 물 자주 마시기 · 낮 12시~오후 5시 외출 자제 · 커튼/선풍기·에어컨 활용 · 미지근한 샤워 · 밝고 헐렁한 옷</p>
-        <p><strong>긴급 전화:</strong> 응급 <strong>119</strong> · 무더위 쉼터·민원 <strong>120</strong> · 건강상담 <strong>1339</strong></p>
-      </div>
+<section id="tab-news" class="tab-panel">
+  <div class="card">
+    <h2>상황 알기 (월간 키워드 기사 모음 · 최대 10건)</h2>
+    <select id="news-month">
+      <option value="2026-12">2026년 12월 업데이트</option>
+      <option value="2026-11">2026년 11월 업데이트</option>
+    </select>
+    <select id="news-keyword">
+      <option value="ALL">전체 키워드</option>
+      <option>구룡마을</option><option>꿀벌마을</option><option>연탄</option><option>봉사</option>
+    </select>
+  </div>
+  <div id="news-list"></div>
+</section>
 
-      <div class="grid-2">
-        <div class="card">
-          <h3>마을변호사 제도</h3>
-          <p>법률 상담이 필요한 주민에게 무료로 기초 법률상담을 연결해 주는 제도입니다.</p>
-          <a class="link-btn" href="https://www.helplaw24.go.kr/servicetype?srvcNo=1000000011" target="_blank" rel="noopener">마을변호사 제도 바로가기</a>
-        </div>
-        <div class="card">
-          <h3>법률구조사업</h3>
-          <p>경제적 어려움 등으로 법적 보호를 받기 어려운 경우 소송 대리 등 법률구조를 지원합니다.</p>
-          <a class="link-btn" href="https://www.helplaw24.go.kr/servicetype?srvcNo=1000000027" target="_blank" rel="noopener">법률구조사업 바로가기</a>
-        </div>
-      </div>
-    </section>
+<section id="tab-community" class="tab-panel">
+  <div class="card">
+    <h2>소통하는 공간</h2>
+    <p class="muted">글은 지금 쓰는 기기에만 저장되며, 다른 주민에게는 보이지 않습니다.</p>
+    <input id="post-title" placeholder="제목">
+    <textarea id="post-body" rows="3" placeholder="내용"></textarea>
+    <button type="button" id="post-add">글 올리기</button>
+  </div>
+  <div id="post-list" class="grid"></div>
+</section>
 
-    <!-- 3. 상황 알기 -->
-    <section id="tab-news" class="tab-panel">
-      <div class="card">
-        <h2>상황 알기 (월간 키워드 기사 모음 · 최대 10건)</h2>
-        <p class="muted">키워드: 구룡마을, 꿀벌마을, 연탄, 봉사 · 기사 본문 요약/발췌와 출처를 분리해 표시합니다.</p>
-        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;">
-          <select id="news-month" style="max-width:220px; margin:0;" onchange="renderNews()">
-            <option value="2026-12">2026년 12월 업데이트</option>
-            <option value="2026-11">2026년 11월 업데이트</option>
-          </select>
-          <select id="news-keyword" style="max-width:220px; margin:0;" onchange="renderNews()">
-            <option value="ALL">전체 키워드</option>
-            <option value="구룡마을">구룡마을</option>
-            <option value="꿀벌마을">꿀벌마을</option>
-            <option value="연탄">연탄</option>
-            <option value="봉사">봉사</option>
-          </select>
-        </div>
-      </div>
-      <div id="news-list"></div>
-    </section>
+<section id="tab-volunteer" class="tab-panel">
+  <div class="card">
+    <h2>봉사기관 연결</h2>
+    <p>1365 자원봉사포털에서 지역별 봉사활동과 봉사센터를 찾을 수 있습니다.</p>
+    <a class="link-btn" href="https://www.1365.go.kr" target="_blank" rel="noopener">1365 자원봉사포털 바로가기</a>
+  </div>
+</section>
+</main>
 
-    <!-- 4. 소통하는 공간 -->
-    <section id="tab-community" class="tab-panel
-          <!-- 4. 소통하는 공간 -->
-    <section id="tab-community" class="tab-panel">
-      <div class="card"><h2>소통하는 공간</h2><p>준비 중입니다.</p></div>
-    </section>
+<script>
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+function el(tag, text, cls) {
+  const e = document.createElement(tag);
+  if (text) e.textContent = text;
+  if (cls) e.className = cls;
+  return e;
+}
+function select(buttons, chosen) {
+  buttons.forEach(b => b.classList.toggle('active', b === chosen));
+}
 
-    <!-- 5. 봉사기관 연결 -->
-    <section id="tab-volunteer" class="tab-panel">
-      <div class="card"><h2>봉사기관 연결</h2><p>준비 중입니다.</p></div>
-    </section>
-  </main>
+$$('.tab-btn').forEach(btn => btn.addEventListener('click', () => {
+  select($$('.tab-btn'), btn);
+  $$('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + btn.dataset.tab));
+}));
 
-  <script>
-    function setFontSize(size, btn) {
-      document.documentElement.setAttribute('data-font', size);
-      document.querySelectorAll('.font-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-    }
+$$('.font-btn').forEach(btn => btn.addEventListener('click', () => {
+  select($$('.font-btn'), btn);
+  document.documentElement.dataset.font = btn.dataset.size;
+}));
 
-    function openTab(name, btn) {
-      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      document.getElementById('tab-' + name).classList.add('active');
-      btn.classList.add('active');
-    }
+$('#legal-file').addEventListener('change', e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  $('#legal-preview').src = URL.createObjectURL(file);
+  $('#legal-preview').hidden = false;
+});
 
-    function previewLegalImage(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const img = document.getElementById('legal-preview');
-      img.src = URL.createObjectURL(file);
-      img.style.display = 'block';
-    }
+// 기사 추가 형식: { month:'2026-12', keyword:'연탄', title:'제목', summary:'요약', url:'https://...' }
+const newsData = [];
+function renderNews() {
+  const month = $('#news-month').value, key = $('#news-keyword').value;
+  const items = newsData.filter(n => n.month === month && (key === 'ALL' || n.keyword === key)).slice(0, 10);
+  const list = $('#news-list');
+  list.replaceChildren();
+  items.forEach(n => {
+    const card = el('div', '', 'card');
+    const link = el('a', '출처 보기');
+    link.href = n.url; link.target = '_blank'; link.rel = 'noopener';
+    card.append(el('h3', n.title), el('p', n.summary), link);
+    list.append(card);
+  });
+  if (!items.length) list.append(el('div', '등록된 기사가 없습니다.', 'card'));
+}
+$('#news-month').addEventListener('change', renderNews);
+$('#news-keyword').addEventListener('change', renderNews);
 
-    // 실제 기사를 여기에 추가하세요
-    // { month: '2026-12', keyword: '연탄', title: '제목', summary: '요약', url: '주소' }
-    const newsData = [];
+let posts = [];
+try { posts = JSON.parse(localStorage.getItem('villagePosts')) || []; } catch (e) {}
+function save() {
+  try { localStorage.setItem('villagePosts', JSON.stringify(posts)); } catch (e) {}
+}
+function renderPosts() {
+  $('#post-list').replaceChildren();
+  posts.forEach((p, i) => {
+    const card = el('div', '', 'card');
+    const input = el('input');
+    input.placeholder = '댓글';
+    const add = el('button', '댓글 달기');
+    add.addEventListener('click', () => {
+      if (!input.value.trim()) return;
+      p.comments.push(input.value.trim()); save(); renderPosts();
+    });
+    const del = el('button', '글 삭제');
+    del.addEventListener('click', () => { posts.splice(i, 1); save(); renderPosts(); });
+    card.append(el('h3', p.title), el('p', p.body, 'text'));
+    p.comments.forEach(c => card.append(el('p', '💬 ' + c, 'text')));
+    card.append(input, add, ' ', del);
+    $('#post-list').append(card);
+  });
+}
+$('#post-add').addEventListener('click', () => {
+  const title = $('#post-title').value.trim(), body = $('#post-body').value.trim();
+  if (!title || !body) return;
+  posts.unshift({ title, body, comments: [] });
+  $('#post-title').value = $('#post-body').value = '';
+  save(); renderPosts();
+});
 
-    function renderNews() {
-      const month = document.getElementById('news-month').value;
-      const keyword = document.getElementById('news-keyword').value;
-      const items = newsData
-        .filter(n => n.month === month && (keyword === 'ALL' || n.keyword === keyword))
-        .slice(0, 10);
-      document.getElementById('news-list').innerHTML = items.length
-        ? items.map(n => `<div class="card"><h3>${n.title}</h3><p>${n.summary}</p>
-            <a href="${n.url}" target="_blank" rel="noopener">출처 보기</a></div>`).join('')
-        : '<div class="card">등록된 기사가 없습니다.</div>';
-    }
-
-    renderNews();
-  </script>
+renderNews();
+renderPosts();
+</script>
 </body>
 </html>
