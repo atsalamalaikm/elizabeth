@@ -327,3 +327,56 @@
 
     <!-- 4. 소통하는 공간 -->
     <section id="tab-community" class="tab-panel
+          <!-- 4. 소통하는 공간 -->
+    <section id="tab-community" class="tab-panel">
+      <div class="card"><h2>소통하는 공간</h2><p>준비 중입니다.</p></div>
+    </section>
+
+    <!-- 5. 봉사기관 연결 -->
+    <section id="tab-volunteer" class="tab-panel">
+      <div class="card"><h2>봉사기관 연결</h2><p>준비 중입니다.</p></div>
+    </section>
+  </main>
+
+  <script>
+    function setFontSize(size, btn) {
+      document.documentElement.setAttribute('data-font', size);
+      document.querySelectorAll('.font-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function openTab(name, btn) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + name).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    function previewLegalImage(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const img = document.getElementById('legal-preview');
+      img.src = URL.createObjectURL(file);
+      img.style.display = 'block';
+    }
+
+    // 실제 기사를 여기에 추가하세요
+    // { month: '2026-12', keyword: '연탄', title: '제목', summary: '요약', url: '주소' }
+    const newsData = [];
+
+    function renderNews() {
+      const month = document.getElementById('news-month').value;
+      const keyword = document.getElementById('news-keyword').value;
+      const items = newsData
+        .filter(n => n.month === month && (keyword === 'ALL' || n.keyword === keyword))
+        .slice(0, 10);
+      document.getElementById('news-list').innerHTML = items.length
+        ? items.map(n => `<div class="card"><h3>${n.title}</h3><p>${n.summary}</p>
+            <a href="${n.url}" target="_blank" rel="noopener">출처 보기</a></div>`).join('')
+        : '<div class="card">등록된 기사가 없습니다.</div>';
+    }
+
+    renderNews();
+  </script>
+</body>
+</html>
