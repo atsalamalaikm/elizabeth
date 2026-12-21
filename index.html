@@ -5,163 +5,111 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>우리 마을 법률·정책 도우미</title>
 <style>
-:root{--bg:#f7f5f0;--text:#1c1e21;--primary:#1f5c3e;--border:#d6d3cb}
 *{box-sizing:border-box}
 html{font-size:18px;scroll-behavior:smooth}
 html[data-font="large"]{font-size:21px}
 html[data-font="xlarge"]{font-size:24px}
-body{margin:0;font-family:"Malgun Gothic","Apple SD Gothic Neo",sans-serif;line-height:1.65;background:var(--bg);color:var(--text)}
-header{background:var(--primary);color:#fff;padding:20px}
+body{margin:0;font-family:"Malgun Gothic","Apple SD Gothic Neo",sans-serif;line-height:1.65;background:#f7f5f0;color:#1c1e21}
+header{background:#1f5c3e;color:#fff;padding:20px}
 h1{margin:0;font-size:1.5rem}
-h2{margin:0 0 12px;font-size:1.3rem;color:var(--primary)}
+h2{margin:0 0 12px;font-size:1.3rem;color:#1f5c3e}
 h3{margin:0 0 8px;font-size:1.1rem}
-.wrap{max-width:1120px;margin:0 auto}
-nav,main{max-width:1120px;margin:18px auto;padding:0 20px}
-nav,.fonts{display:flex;gap:8px;flex-wrap:wrap}
-.fonts{margin-top:10px}
-button,.link-btn{font:inherit;font-weight:700;padding:10px 16px;border-radius:10px;border:2px solid var(--primary);background:var(--primary);color:#fff;cursor:pointer;text-decoration:none;display:inline-block}
-.font-btn{border-color:#fff}
-.font-btn.active{background:#fff;color:var(--primary)}
-.card{background:#fff;border:2px solid var(--border);border-radius:16px;padding:22px;margin-bottom:18px}
+header div,nav,main{max-width:1120px;margin-left:auto;margin-right:auto}
+nav,main{margin-top:18px;padding:0 20px}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+button,.link-btn{font:inherit;font-weight:700;padding:10px 16px;border-radius:10px;border:2px solid #fff;background:#1f5c3e;color:#fff;cursor:pointer;text-decoration:none;display:inline-block}
+.card{background:#fff;border:2px solid #d6d3cb;border-radius:16px;padding:22px;margin-bottom:18px}
 .alert{background:#fef3c7;border-color:#b45309}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
-input,select,textarea{width:100%;font:inherit;padding:10px;border:2px solid var(--border);border-radius:10px;margin-bottom:10px}
-img{width:100%;max-height:320px;object-fit:contain}
-.text{white-space:pre-wrap;overflow-wrap:anywhere}
+img{width:100%}
+li{margin-bottom:12px}
+iframe{width:100%;height:600px;border:0}
 </style>
 </head>
 <body>
 <header>
-  <div class="wrap">
+  <div>
     <h1>우리 마을 법률·정책 도우미</h1>
-    <div>꿀벌마을 · 구룡마을 · 남태령역 거주민 안내</div>
-    <div class="fonts">
-      <button type="button" class="font-btn active" data-size="normal">보통</button>
-      <button type="button" class="font-btn" data-size="large">크게</button>
-      <button type="button" class="font-btn" data-size="xlarge">아주 크게</button>
-    </div>
+    <p>꿀벌마을 · 구룡마을 · 남태령역 거주민 안내</p>
+    <button type="button" onclick="setFont('normal')">보통</button>
+    <button type="button" onclick="setFont('large')">크게</button>
+    <button type="button" onclick="setFont('xlarge')">아주 크게</button>
   </div>
 </header>
 
 <nav>
-  <a class="link-btn" href="#tab-legal">1. 법률</a>
-  <a class="link-btn" href="#tab-policy">2. 정책</a>
-  <a class="link-btn" href="#tab-news">3. 상황 알기</a>
-  <a class="link-btn" href="#tab-community">4. 소통하는 공간</a>
-  <a class="link-btn" href="#tab-volunteer">5. 봉사기관 연결</a>
+  <a class="link-btn" href="#legal">1. 법률</a>
+  <a class="link-btn" href="#policy">2. 정책</a>
+  <a class="link-btn" href="#news">3. 상황 알기</a>
+  <a class="link-btn" href="#community">4. 소통하는 공간</a>
+  <a class="link-btn" href="#volunteer">5. 봉사기관 연결</a>
 </nav>
 
 <main>
-<section id="tab-legal">
-  <div class="card">
-    <h2>법률 절차 안내</h2>
-    <p>고소·진정·분쟁 조정 등 법적 절차를 진행할 때 참고할 기본 흐름과 관련 법률입니다.</p>
-    <ul>
-      <li><strong>형사 고소·고발 (형사소송법):</strong> 피해 사실, 일시, 장소, 증거 자료를 정리해 경찰서 또는 검찰청에 접수합니다.</li>
-      <li><strong>민사 분쟁·손해배상 (민법·민사소송법):</strong> 권리 침해나 재산 피해가 있을 때 내용증명 발송, 지급명령, 소송을 검토합니다.</li>
-      <li><strong>주택·이주·점유 관련 분쟁:</strong> 행정처분 이의신청이나 행정심판·소송 여부를 전문가와 먼저 확인합니다.</li>
-    </ul>
-  </div>
-  <div class="card">
-    <h3>법률 절차도 </h3>
-   <img src="law.jpg" alt="법률 절차도" style="max-height:none">
-    <p><strong>상담·증거 수집 → 내용증명/진정 검토 → 관할 기관 접수(경찰·법원·행심위) → 조사·출석 → 결과 통지 및 불복 절차</strong></p>
-  </div>
+<section id="legal" class="card">
+  <h2>법률 절차 안내</h2>
+  <p>고소·진정·분쟁 조정 등 법적 절차를 진행할 때 참고할 기본 흐름과 관련 법률입니다.</p>
+  <ul>
+    <li><strong>형사 고소·고발 (형사소송법):</strong> 피해 사실, 일시, 장소, 증거 자료를 정리해 경찰서 또는 검찰청에 접수합니다.</li>
+    <li><strong>민사 분쟁·손해배상 (민법·민사소송법):</strong> 권리 침해나 재산 피해가 있을 때 내용증명 발송, 지급명령, 소송을 검토합니다.</li>
+    <li><strong>주택·이주·점유 관련 분쟁:</strong> 행정처분 이의신청이나 행정심판·소송 여부를 전문가와 먼저 확인합니다.</li>
+  </ul>
+  <h3>법률 절차도</h3>
+  <img src="law.jpg" alt="법률 절차도">
+  <p><strong>상담·증거 수집 → 내용증명/진정 검토 → 관할 기관 접수(경찰·법원·행심위) → 조사·출석 → 결과 통지 및 불복 절차</strong></p>
 </section>
 
-<section id="tab-policy">
+<section id="policy">
   <div class="card alert">
     <h2>무더운 여름, 어르신 이렇게 지켜주세요!</h2>
     <p><strong>스스로 지키는 약속:</strong> 시원한 물 자주 마시기 · 낮 12시~오후 5시 외출 자제 · 커튼/선풍기·에어컨 활용 · 미지근한 샤워 · 밝고 헐렁한 옷</p>
     <p><strong>긴급 전화:</strong> 응급 <strong>119</strong> · 무더위 쉼터·민원 <strong>120</strong> · 건강상담 <strong>1339</strong></p>
   </div>
-  <div class="grid">
-    <div class="card">
-      <h3>마을변호사 제도</h3>
-      <p>법률 상담이 필요한 주민에게 무료로 기초 법률상담을 연결해 주는 제도입니다.</p>
-      <a class="link-btn" href="https://www.helplaw24.go.kr/servicetype?srvcNo=1000000011" target="_blank" rel="noopener">마을변호사 제도 바로가기</a>
-    </div>
-    <div class="card">
-      <h3>법률구조사업</h3>
-      <p>경제적 어려움 등으로 법적 보호를 받기 어려운 경우 소송 대리 등 법률구조를 지원합니다.</p>
-      <a class="link-btn" href="https://www.helplaw24.go.kr/servicetype?srvcNo=1000000027" target="_blank" rel="noopener">법률구조사업 바로가기</a>
-    </div>
+  <div class="card">
+    <h3>마을변호사 제도</h3>
+    <p>법률 상담이 필요한 주민에게 무료로 기초 법률상담을 연결해 주는 제도입니다.</p>
+    <a class="link-btn" href="https://www.helplaw24.go.kr/servicetype?srvcNo=1000000011" target="_blank" rel="noopener">마을변호사 제도 바로가기</a>
+    <h3>법률구조사업</h3>
+    <p>경제적 어려움 등으로 법적 보호를 받기 어려운 경우 소송 대리 등 법률구조를 지원합니다.</p>
+    <a class="link-btn" href="https://www.helplaw24.go.kr/servicetype?srvcNo=1000000027" target="_blank" rel="noopener">법률구조사업 바로가기</a>
   </div>
 </section>
 
-<section id="tab-news">
-  <div class="card">
-    <h2>상황 알기 (월간 키워드 기사 모음 · 최대 10건)</h2>
-    <p>등록된 기사가 없습니다.</p>
-  </div>
+<section id="news" class="card">
+  <h2>상황 알기 (2026년 하반기 기사)</h2>
+  <h3>주요 일간지</h3>
+  <ul>
+    <li>[구룡마을] <a href="https://www.koreadaily.com/article/20261028081804658" target="_blank">화재 뒤에도 마을을 지키는 주민들</a> (중앙일보 기사, 미주중앙 게재, 10월)</li>
+    <li>[연탄 봉사] <a href="https://www.beloud.com/news/153024755" target="_blank">한국조폐공사 연탄 나눔 사진</a> (동아일보 사진, Beloud 게재, 12월)</li>
+  </ul>
+  <h3>다른 언론</h3>
+  <ul>
+    <li>[꿀벌마을] <a href="https://www.ytn.co.kr/_ln/0103_202607110949362688" target="_blank">비닐하우스의 폭염과 이주 문제</a> (YTN, 7월)</li>
+    <li>[꿀벌마을] <a href="https://www.newscj.com/news/articleView.html?idxno=3422754" target="_blank">폭염 속 주거복지 과제</a> (천지일보, 8월)</li>
+    <li>[꿀벌마을] <a href="https://www.kdsnnews.kr/42356" target="_blank">과천시 화재예방 합동점검</a> (다선뉴스, 8월)</li>
+    <li>[꿀벌마을] <a href="https://www.thebriefai.kr/news/articleView.html?idxno=14010" target="_blank">비닐하우스 거래와 보상 관련 의혹</a> (더브리프뉴스, 12월)</li>
+    <li>[구룡마을] <a href="https://www.kmib.co.kr/article/20261027501412" target="_blank">구룡마을 화재 발생과 대응</a> (국민일보, 10월)</li>
+    <li>[구룡마을] <a href="https://www.fnnews.com/news/202611110746335577" target="_blank">8지구 추가 화재</a> (파이낸셜뉴스, 11월)</li>
+    <li>[연탄] <a href="https://www.hankyung.com/article/2026112971511" target="_blank">오른 연탄값과 줄어든 후원</a> (한국경제, 11월)</li>
+    <li>[연탄 봉사] <a href="https://www.kyeongin.com/article/1775792" target="_blank">인천 십정동 연탄 배달 봉사</a> (경인일보, 12월)</li>
+  </ul>
 </section>
 
-<section id="tab-community">
-  <div class="card">
-    <h2>소통하는 공간</h2>
-    <p>글은 지금 쓰는 기기에만 저장되며, 다른 주민에게는 보이지 않습니다.</p>
-    <input id="post-title" placeholder="제목">
-    <textarea id="post-body" rows="3" placeholder="내용"></textarea>
-    <button type="button" id="post-add">글 올리기</button>
-  </div>
-  <div id="post-list" class="grid"></div>
+<section id="community" class="card">
+  <h2>소통하는 공간</h2>
+  <p>여기에 쓴 글은 이 사이트에 들어온 모든 사람이 볼 수 있습니다. 전화번호·주소는 적지 마세요.</p>
+  <!-- 아래 한 줄을 패들렛 삽입 코드로 바꾸세요 -->
+  <p>게시판 준비 중입니다.</p>
 </section>
 
-<section id="tab-volunteer">
-  <div class="card">
-    <h2>봉사기관 연결</h2>
-    <p>1365 자원봉사포털에서 지역별 봉사활동과 봉사센터를 찾을 수 있습니다.</p>
-    <a class="link-btn" href="https://www.1365.go.kr" target="_blank" rel="noopener">1365 자원봉사포털 바로가기</a>
-  </div>
+<section id="volunteer" class="card">
+  <h2>봉사기관 연결</h2>
+  <p>1365 자원봉사포털에서 지역별 봉사활동과 봉사센터를 찾을 수 있습니다.</p>
+  <a class="link-btn" href="https://www.1365.go.kr" target="_blank" rel="noopener">1365 자원봉사포털 바로가기</a>
 </section>
 </main>
 
 <script>
-const $ = s => document.querySelector(s);
-const fontButtons = document.querySelectorAll('.font-btn');
-fontButtons.forEach(btn => btn.addEventListener('click', () => {
-  fontButtons.forEach(b => b.classList.toggle('active', b === btn));
-  document.documentElement.dataset.font = btn.dataset.size;
-}));
-
-function el(tag, text) {
-  const e = document.createElement(tag);
-  if (text) e.textContent = text;
-  return e;
-}
-let posts = [];
-try { posts = JSON.parse(localStorage.getItem('villagePosts')) || []; } catch (e) {}
-function update() {
-  try { localStorage.setItem('villagePosts', JSON.stringify(posts)); } catch (e) {}
-  $('#post-list').replaceChildren();
-  posts.forEach((p, i) => {
-    const card = el('div'), input = el('input');
-    card.className = 'card';
-    input.placeholder = '댓글';
-    const add = el('button', '댓글 달기');
-    add.addEventListener('click', () => {
-      if (!input.value.trim()) return;
-      p.comments.push(input.value.trim());
-      update();
-    });
-    const del = el('button', '글 삭제');
-    del.addEventListener('click', () => { posts.splice(i, 1); update(); });
-    const body = el('p', p.body);
-    body.className = 'text';
-    card.append(el('h3', p.title), body);
-    p.comments.forEach(c => card.append(el('p', '💬 ' + c)));
-    card.append(input, add, ' ', del);
-    $('#post-list').append(card);
-  });
-}
-$('#post-add').addEventListener('click', () => {
-  const title = $('#post-title').value.trim(), body = $('#post-body').value.trim();
-  if (!title || !body) return;
-  posts.unshift({ title, body, comments: [] });
-  $('#post-title').value = $('#post-body').value = '';
-  update();
-});
-update();
+function setFont(size) { document.documentElement.dataset.font = size; }
 </script>
 </body>
 </html>
