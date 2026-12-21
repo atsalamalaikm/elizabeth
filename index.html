@@ -64,8 +64,7 @@ img{width:100%;max-height:320px;object-fit:contain}
   </div>
   <div class="card">
     <h3>법률 절차도 (사진 첨부 영역)</h3>
-    <input type="file" id="legal-file" accept="image/*">
-    <img id="legal-preview" alt="법률 절차도 미리보기" hidden>
+   <img src="law.jpg" alt="법률 절차도" style="max-height:none">
     <p><strong>상담·증거 수집 → 내용증명/진정 검토 → 관할 기관 접수(경찰·법원·행심위) → 조사·출석 → 결과 통지 및 불복 절차</strong></p>
   </div>
 </section>
@@ -124,13 +123,6 @@ fontButtons.forEach(btn => btn.addEventListener('click', () => {
   fontButtons.forEach(b => b.classList.toggle('active', b === btn));
   document.documentElement.dataset.font = btn.dataset.size;
 }));
-
-$('#legal-file').addEventListener('change', e => {
-  const file = e.target.files[0];
-  if (!file) return;
-  $('#legal-preview').src = URL.createObjectURL(file);
-  $('#legal-preview').hidden = false;
-});
 
 function el(tag, text) {
   const e = document.createElement(tag);
